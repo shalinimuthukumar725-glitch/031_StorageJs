@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>json_storage</title>
+     <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .save-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .load-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .clear-btn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        #display {
+            margin-top: 20px;
+            padding: 10px;
+            border-top: 2px solid #eee;
+            color: #555;
+            font-size: 0.9rem;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    
+<!-- This is Html and css -->
+
+    <div class="card">
+        <h2>Storage Manager</h2>
+        <div class="btn-group">
+            <button class="save-btn" onclick="saveData()"> Save Data</button>
+            <button class="load-btn" onclick="loadData()"> Load Data</button>
+            <button class="clear-btn" onclick="clearData()"> Clear Storage</button>
+        </div>
+        <div id="display">
+            Click "Load Data" to see results.
+        </div>
+    </div>
+
+
+
+
+    <script>
+        // 1. Dummy Data
+        const userProfile = {
+            name: "Arun Kumar",
+            role: "Developer",
+            status: "Learning JS Storage"
+        };
+
+        const displayDiv = document.getElementById('display');
+
+        // 2. Save Data Function
+        function saveData() {
+            localStorage.setItem("user_information", JSON.stringify(userProfile));
+            displayDiv.innerHTML = "<b style='color:green'>Data Saved!</b><br>Check Application Tab in Console.";
+            console.log("Data Stringified and Saved!");
+        }
+
+        // 3. Load Data Function
+        function loadData() {
+            const rawData = localStorage.getItem("user_information");
+
+            if (rawData) {
+                const cleanData = JSON.parse(rawData);
+                displayDiv.innerHTML = `
+                    <strong>Name:</strong> ${cleanData.name} <br>
+                    <strong>Role:</strong> ${cleanData.role}
+                `;
+                console.log("Data Parsed and Loaded:", cleanData);
+            } else {
+                displayDiv.innerHTML = " <b style='color:red'>No Data Found!</b>";
+            }
+        }
+
+        // 4. Clear Data Function
+        function clearData() {
+            localStorage.removeItem("user_information");
+            displayDiv.innerHTML = " Storage Cleared!";
+            console.log("Item removed from LocalStorage.");
+        }
+
+        
+    //  example2
+        sessionStorage.setItem("username","shalini");
+      let user=sessionStorage.getItem("username")
+       console.log(user);
+
+      localStorage.setItem("username","shalini");
+      let users=localStorage.getItem("username")
+      console.log(users);
+
+      localStorage.removeItem("username")
+      localStorage.clear();
+    console.log(user);
+    </script>
+</body>
+</html>
